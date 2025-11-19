@@ -10,16 +10,16 @@ Objetivo: desarrollar en **10 días** un portal cautivo con todos los requisitos
 ## Resumen de planificación
 
 - Duración: **10 días**
-- Total issues: **21** (20 principales + 1 extra de entorno y commits)
+- Total issues: **21**
 - Reparto general:
-  - **@hughescard** → estructura, servidor HTTP, sesiones, concurrencia, UX, HTTPS, redirección, entorno de desarrollo, convención de commits, documentación final.
+  - **@hughescard** → estructura del repo, servidor HTTP, sesiones, concurrencia, UX, HTTPS, redirección, entorno de desarrollo, convención de commits, documentación final.
   - **@D4R102004** → arquitectura, firewall, integración login-firewall, NAT, anti-suplantación, pruebas, logs, checklist final.
 
 ---
 
-## Día 1 – Base del repositorio y diseño
+## Día 1 – Base del repositorio, diseño y entorno de desarrollo
 
-### Issue #1 – Estructurar el repositorio del proyecto  
+### [Issue #1 – Estructurar el repositorio del proyecto](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/1)  
 **Asignado a:** @hughescard  
 
 **Descripción:**  
@@ -32,7 +32,7 @@ Crear la estructura inicial del repositorio: `src/`, `config/`, `scripts/`, `doc
 
 ---
 
-### Issue #2 – Diseño de arquitectura y módulos del sistema  
+### [Issue #2 – Diseño de arquitectura y módulos del sistema](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/2)  
 **Asignado a:** @D4R102004  
 
 **Descripción:**  
@@ -46,9 +46,23 @@ Definir y documentar en `docs/arquitectura.md` la arquitectura lógica: módulos
 
 ---
 
+### [Issue #21 – Entorno de desarrollo reproducible y convención de commits](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/21)  
+**Asignado a:** @hughescard  
+
+**Descripción:**  
+Configurar un entorno de desarrollo reproducible (scripts/archivos de dependencias) y establecer una convención de commits uniforme (por ejemplo, usando Commitizen o herramienta equivalente). Documentar el flujo de trabajo de desarrollo (instalación de dependencias, ejecución del proyecto y cómo realizar commits siguiendo el formato acordado).
+
+**Criterios de aceptación:**
+- Existe al menos un archivo o script claro para instalar/activar las dependencias del proyecto (por ejemplo en `scripts/` y/o archivo de dependencias).
+- Documento `docs/desarrollo.md` con pasos detallados para preparar el entorno local desde un clon del repo y para ejecutar el sistema en modo desarrollo.
+- Herramienta de convención de commits configurada (Commitizen u otra) y documentada (formato esperado de mensajes, comando a usar para commitear).
+- Flujo probado: clonar → preparar entorno → ejecutar → hacer al menos un commit usando la convención definida.
+
+---
+
 ## Día 2 – Topología de red y firewall base
 
-### Issue #3 – Montar topología de red de laboratorio  
+### [Issue #3 – Montar topología de red de laboratorio](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/3)  
 **Asignado a:** @hughescard  
 
 **Descripción:**  
@@ -60,7 +74,7 @@ Configurar el entorno de pruebas: portal/gateway con dos interfaces (LAN y salid
 
 ---
 
-### Issue #4 – IP forwarding y firewall base por defecto  
+### [Issue #4 – IP forwarding y firewall base por defecto](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/4)  
 **Asignado a:** @hughescard  
 
 **Descripción:**  
@@ -76,7 +90,7 @@ Habilitar IP forwarding y crear `scripts/firewall_init.sh` (o similar) para las 
 
 ## Día 3 – Servidor HTTP mínimo y plantillas
 
-### Issue #5 – Servidor HTTP básico (GET) con librería estándar  
+### [Issue #5 – Servidor HTTP básico (GET) con librería estándar](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/5)  
 **Asignado a:** @hughescard  
 
 **Descripción:**  
@@ -89,7 +103,7 @@ Implementar un servidor HTTP mínimo en `src/` usando solo la stdlib: escucha en
 
 ---
 
-### Issue #6 – Plantillas HTML iniciales (login, éxito, error)  
+### [Issue #6 – Plantillas HTML iniciales (login, éxito, error)](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/6)  
 **Asignado a:** @D4R102004  
 
 **Descripción:**  
@@ -103,7 +117,7 @@ Crear plantillas `login.html`, `login_success.html`, `login_error.html` (por eje
 
 ## Día 4 – Autenticación de usuarios
 
-### Issue #7 – Formato de archivo de usuarios y carga en memoria  
+### [Issue #7 – Formato de archivo de usuarios y carga en memoria](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/7)  
 **Asignado a:** @hughescard  
 
 **Descripción:**  
@@ -116,7 +130,7 @@ Definir el formato de `config/usuarios.*` y desarrollar funciones para cargar us
 
 ---
 
-### Issue #8 – Endpoint de login (POST) integrado con autenticación  
+### [Issue #8 – Endpoint de login (POST) integrado con autenticación](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/8)  
 **Asignado a:** @D4R102004  
 
 **Descripción:**  
@@ -132,7 +146,7 @@ Extender el servidor HTTP con un endpoint `/login` (o similar) que maneje GET (f
 
 ## Día 5 – Sesiones y firewall por cliente
 
-### Issue #9 – Módulo de gestión de sesiones en memoria  
+### [Issue #9 – Módulo de gestión de sesiones en memoria](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/9)  
 **Asignado a:** @hughescard  
 
 **Descripción:**  
@@ -145,7 +159,7 @@ Crear un módulo que mantenga sesiones activas asociadas al menos a IP y usuario
 
 ---
 
-### Issue #10 – Integración login ↔ firewall (permitir salida tras autenticación)  
+### [Issue #10 – Integración login ↔ firewall (permitir salida tras autenticación)](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/10)  
 **Asignado a:** @D4R102004  
 
 **Descripción:**  
@@ -160,7 +174,7 @@ Cuando el login es exitoso, crear sesión y añadir reglas al firewall para perm
 
 ## Día 6 – Concurrencia y pruebas básicas
 
-### Issue #11 – Concurrencia en el servidor HTTP (hilos/procesos)  
+### [Issue #11 – Concurrencia en el servidor HTTP (hilos/procesos)](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/11)  
 **Asignado a:** @hughescard  
 
 **Descripción:**  
@@ -172,7 +186,7 @@ Modificar el servidor para soportar múltiples conexiones simultáneas usando hi
 
 ---
 
-### Issue #12 – Pruebas funcionales con múltiples clientes  
+### [Issue #12 – Pruebas funcionales con múltiples clientes](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/12)  
 **Asignado a:** @D4R102004  
 
 **Descripción:**  
@@ -185,9 +199,9 @@ Diseñar y ejecutar pruebas con 2+ clientes simultáneos (login y navegación). 
 
 ---
 
-## Día 7 – Extras: redirección y NAT
+## Día 7 – Extras de red: redirección y NAT
 
-### Issue #13 – Redirección automática de HTTP al portal (detección portal cautivo)  
+### [Issue #13 – Redirección automática de HTTP al portal (detección portal cautivo)](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/13)  
 **Asignado a:** @hughescard  
 
 **Descripción:**  
@@ -195,7 +209,21 @@ Configurar firewall/servidor para que todo HTTP (puerto 80) de clientes no auten
 
 **Criterios de aceptación:**
 - Cliente no autenticado → siempre ve portal al abrir HTTP.
-- Cliente autenticado → navega a destino real
+- Cliente autenticado → navega a destino real.
+- Configuración documentada en `docs/firewall.md`.
+
+---
+
+### [Issue #14 – Configurar NAT/enmascaramiento IP para la red interna](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/14)  
+**Asignado a:** @D4R102004  
+
+**Descripción:**  
+Implementar NAT/enmascaramiento en el portal para que los clientes salgan usando la IP del portal. Integrarlo en el script de firewall.
+
+**Criterios de aceptación:**
+- Tráfico de clientes sale con IP del portal.
+- Script de firewall aplica NAT automáticamente.
+- NAT documentado en `docs/firewall.md`.
 
 ---
 
@@ -294,16 +322,8 @@ Realizar pruebas integrales del sistema completo y crear un checklist que relaci
 
 ---
 
-## Tarea adicional – Entorno de desarrollo y convención de commits
+## Cómo usar esta planificación
 
-### [Issue #21 – Entorno de desarrollo reproducible y convención de commits](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/21)  
-**Asignado a:** @hughescard  
-
-**Descripción:**  
-Configurar un entorno de desarrollo reproducible (scripts/archivos de dependencias) y establecer una convención de commits uniforme utilizando Commitizen o herramienta equivalente. Documentar el flujo de trabajo de desarrollo (instalación de dependencias, ejecución del proyecto y cómo realizar commits siguiendo el formato acordado).
-
-**Criterios de aceptación:**
-- Script(s) o archivo(s) de configuración para instalar dependencias y levantar el proyecto en modo desarrollo.
-- Documento `docs/desarrollo.md` con pasos detallados para preparar el entorno y ejecutar el sistema.
-- Herramienta de convención de commits configurada en el repo y documentada.
-
+- Cada issue corresponde a un bloque de trabajo dentro de los 10 días.
+- Esta página sirve como visión general del plan y como índice de las issues.
+- Se puede ir marcando el progreso en la wiki y usando los enlaces directos a cada issue en GitHub.
