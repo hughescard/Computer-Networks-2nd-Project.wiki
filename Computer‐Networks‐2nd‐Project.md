@@ -196,3 +196,114 @@ Configurar firewall/servidor para que todo HTTP (puerto 80) de clientes no auten
 **Criterios de aceptación:**
 - Cliente no autenticado → siempre ve portal al abrir HTTP.
 - Cliente autenticado → navega a destino real
+
+---
+
+## Día 8 – Extras: HTTPS y anti-suplantación
+
+### [Issue #15 – Soporte HTTPS para el portal (TLS con stdlib)](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/15)  
+**Asignado a:** @hughescard  
+
+**Descripción:**  
+Añadir soporte HTTPS al portal usando solo la stdlib: configurar certificado (autofirmado o válido) y servir login también por HTTPS.
+
+**Criterios de aceptación:**
+- Portal accesible por `https://`.
+- Certificado documentado y cómo confiar en él.
+- Login funcionando sobre HTTPS.
+
+---
+
+### [Issue #16 – Control de suplantación de IP (IP + MAC / ARP)](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/16)  
+**Asignado a:** @D4R102004  
+
+**Descripción:**  
+Implementar mecanismo básico anti-suplantación: sesiones asociadas a IP + MAC (si es posible), reglas de firewall que consideren ambas y documentación de limitaciones.
+
+**Criterios de aceptación:**
+- Sesiones con MAC incluida (cuando se pueda obtener).
+- Firewall usando IP + MAC o alternativa documentada.
+- Documento `docs/antisuplantacion.md` creado.
+
+---
+
+## Día 9 – UX y logging
+
+### [Issue #17 – Mejora de la interfaz web y experiencia de usuario](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/17)  
+**Asignado a:** @hughescard  
+
+**Descripción:**  
+Mejorar las páginas HTML con CSS básico, mensajes claros e instrucciones de uso (qué ocurre tras login, cómo cerrar sesión si existe, etc.).
+
+**Criterios de aceptación:**
+- Páginas de login, éxito y error con diseño coherente.
+- Mensajes claros de error/información para el usuario.
+
+---
+
+### [Issue #18 – Sistema de logs y registro de eventos importantes](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/18)  
+**Asignado a:** @D4R102004  
+
+**Descripción:**  
+Registrar eventos importantes (logins correctos/fallidos, creación/eliminación de sesiones, cambios de reglas de firewall) en archivos de log (por ejemplo en `logs/`).
+
+**Criterios de aceptación:**
+- Directorio `logs/` creado.
+- Archivo de log con timestamp, IP, usuario (si aplica) y evento.
+- `docs/logs.md` explicando formato y ubicación.
+
+---
+
+## Día 10 – Documentación final y pruebas integrales
+
+### [Issue #19 – Documentación final de despliegue y uso](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/19)  
+**Asignado a:** @hughescard  
+
+**Descripción:**  
+Completar documentación para desplegar el portal desde cero: prerequisitos, instalación, configuración de red, alta de usuarios, arranque/parada del sistema.
+
+**Criterios de aceptación:**
+- `README.md` actualizado con:
+  - Descripción completa del proyecto.
+  - Pasos de instalación y configuración.
+  - Instrucciones de uso.
+  - Lista de extras implementados.
+- Referencias claras a documentos en `docs/`.
+
+---
+
+### [Issue #20 – Pruebas integrales y checklist de requisitos](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/20)  
+**Asignado a:** @D4R102004  
+
+**Descripción:**  
+Realizar pruebas integrales del sistema completo y crear un checklist que relacione cada requisito del enunciado con su implementación.
+
+**Criterios de aceptación:**
+- `docs/checklist_requisitos.md` con:
+  - Lista de requisitos del proyecto.
+  - Cómo se cumple cada uno (archivo/módulo/regla).
+  - Estado probado/no probado.
+- Pruebas finales:
+  - Sin login → sin navegación.
+  - Con login → navegación OK.
+  - Redirección automática → OK.
+  - NAT → OK.
+  - HTTPS → OK.
+  - Anti-suplantación → verificada en lo posible.
+- Bugs críticos abiertos como nuevas issues.
+
+---
+
+## Tarea adicional – Entorno de desarrollo y convención de commits
+
+### [Issue #21 – Entorno de desarrollo reproducible y convención de commits](https://github.com/hughescard/Computer-Networks-2nd-Project/issues/21)  
+**Asignado a:** @hughescard  
+
+**Descripción:**  
+Configurar un entorno de desarrollo reproducible (scripts/archivos de dependencias) y establecer una convención de commits uniforme utilizando Commitizen o herramienta equivalente. Documentar el flujo de trabajo de desarrollo (instalación de dependencias, ejecución del proyecto y cómo realizar commits siguiendo el formato acordado).
+
+**Criterios de aceptación:**
+- Script(s) o archivo(s) de configuración para instalar dependencias y levantar el proyecto en modo desarrollo.
+- Documento `docs/desarrollo.md` con pasos detallados para preparar el entorno y ejecutar el sistema.
+- Herramienta de convención de commits configurada en el repo y documentada.
+
